@@ -1,0 +1,2 @@
+{"id":"example-01","label":"occupied","scene":"팀원 착석, 작업대 밝음","frames":["images/example-01-1.jpg","images/example-01-2.jpg","images/example-01-3.jpg"]}
+{"id":"example-02","label":"empty","scene":"빈자리","frames":["images/example-02-1.jpg","images/example-02-2.jpg","images/example-02-3.jpg"]}

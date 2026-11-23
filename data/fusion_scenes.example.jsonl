@@ -1,0 +1,4 @@
+{"id":"example-01","occupancy":"occupied","brightness":"dark","expected_led":"on"}
+{"id":"example-02","occupancy":"occupied","brightness":"bright","expected_led":"off"}
+{"id":"example-03","occupancy":"empty","brightness":"dark","expected_led":"off"}
+{"id":"example-04","occupancy":"unknown","brightness":"bright","expected_led":"hold"}

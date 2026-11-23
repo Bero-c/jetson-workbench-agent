@@ -1,0 +1,2 @@
+*.sh text eol=lf
+/data/generated/test_cases.jsonl text eol=lf

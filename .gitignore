@@ -1,0 +1,30 @@
+__pycache__/
+.venv/
+.venv-train/
+.env
+*.pyc
+models/*
+!models/.gitkeep
+runs/
+data/generated/*
+!data/generated/test_cases.jsonl
+data/local/
+*.onnx
+*.engine
+*.gguf
+*.pt
+.ipynb_checkpoints/
+
+# Local transfer bundles and evidence
+/jetson-handoff/
+/jetson-workbench-agent.zip
+/training-evidence.zip
+/DESKTOP_CHANGES.txt
+/intents.json
+/Train_and_export_for_Jetson.xml
+
+# Share only the portable PyCharm run configuration
+/.idea/*
+!/.idea/runConfigurations/
+/.idea/runConfigurations/*
+!/.idea/runConfigurations/Train_and_export_for_Jetson.xml
