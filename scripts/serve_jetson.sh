@@ -31,6 +31,6 @@ fi
 
 docker run --rm --name "$name" --runtime=nvidia --network host --pull never \
   --volume "$model:/models/workbench.gguf:ro" \
-  "$image" \
+  "$image" llama-server \
   --model /models/workbench.gguf --alias workbench \
   --jinja --parallel 1 -c 4096 -ngl 99 --host 127.0.0.1 --port "$port"
