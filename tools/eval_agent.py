@@ -23,7 +23,8 @@ def case_result(client, config, case):
         case["failed_command"],
     )
     camera = FakeCamera(case["reading"]["occupancy"])
-    trace = run_turn(client, DeviceTools(camera, board, config), case["command"])
+    # Measure the model's attempted sequence on a mock board under the original protocol.
+    trace = run_turn(client, DeviceTools(camera, board, config, control_mode=None), case["command"])
     actual = [{"name": call["name"], "arguments": call["arguments"]} for call in trace["calls"]]
     expected = case["expected"]
     expected_state = {"led": case["initial_led"], "angle": case["initial_angle"]}

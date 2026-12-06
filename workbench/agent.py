@@ -5,10 +5,11 @@ from statistics import median
 from time import perf_counter
 
 from .contract import SYSTEM_PROMPT, TOOLS, is_known, observation
+from .control import permitted_actions
 
 
 class DeviceTools:
-    def __init__(self, camera, board, config, observe_only=False):
+    def __init__(self, camera, board, config, observe_only=False, control_mode="observe"):
         self.camera = camera
         self.board = board
         self.light = config["light"]
@@ -17,6 +18,15 @@ class DeviceTools:
             "empty": config["sign"]["empty_angle"],
         }
         self.observe_only = observe_only
+        self.control_mode = control_mode
+
+    def pending_actions(self, calls):
+        if (
+            self.observe_only or self.control_mode is None or not calls
+            or calls[0]["name"] != "inspect_workspace" or not is_known(calls[0]["result"])
+        ):
+            return []
+        return permitted_actions(self.control_mode, calls[0]["result"])[len(calls) - 1:]
 
     def run(self, call, calls):
         name, arguments = call["name"], call["arguments"]
@@ -46,6 +56,8 @@ class DeviceTools:
             return {"ok": False, "error": "앞선 함수 실패로 추가 제어를 중단했습니다."}
         if any(item["name"] == name for item in calls):
             return {"ok": False, "error": "한 요청에서 같은 장치를 다시 실행할 수 없습니다."}
+        if self.control_mode is not None and self.pending_actions(calls)[:1] != [(name, state)]:
+            return {"ok": False, "error": "요청 범위, 센서 조건 또는 제어 순서에 맞지 않는 호출입니다."}
 
         try:
             if name == "set_led":
@@ -145,6 +157,17 @@ def run_turn(client, devices, command):
         item["elapsed_ms"] for item in calls
         if item["name"] in {"set_led", "set_sign"} and item["result"].get("reply")
     ]
+    if devices.control_mode is not None and error is None:
+        failed_call = any(not item["result"]["ok"] for item in calls)
+        if failed_call or devices.pending_actions(calls) or (
+            devices.control_mode != "observe" and not devices.observe_only and not calls
+        ):
+            error = "요청한 장치 제어를 모두 확인하지 못했습니다."
+            report = f"{error} 확인된 장치 응답은 {len(action_acks)}건입니다."
+        elif calls and calls[0]["name"] == "inspect_workspace" and not is_known(calls[0]["result"]):
+            report = "카메라 또는 조도 관측을 재확인해 주세요. 장치를 유지했습니다."
+        elif devices.control_mode in {"if_empty", "if_dark"} and not action_acks:
+            report = "요청한 센서 조건이 충족되지 않아 장치를 유지했습니다."
     return {
         "command": command,
         "calls": calls,

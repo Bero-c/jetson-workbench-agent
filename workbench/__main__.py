@@ -10,6 +10,7 @@ from pathlib import Path
 from .agent import DeviceTools, run_turn
 from .board import FakeBoard, SerialBoard
 from .config import load_config
+from .control import command_mode
 from .llm import LlamaClient
 from .vision import Camera, FakeCamera
 
@@ -75,11 +76,13 @@ def main():
                         return 2
                     continue
 
-                devices = DeviceTools(camera, board, config, observe_only=observe)
+                mode = "observe" if observe else command_mode(command)
+                devices = DeviceTools(camera, board, config, observe_only=observe, control_mode=mode)
                 trace = run_turn(llm, devices, command)
                 trace["timestamp"] = datetime.now(timezone.utc).isoformat()
                 trace["fake"] = args.fake
-                trace["observe_only"] = observe
+                trace["observe_only"] = mode == "observe"
+                trace["control_mode"] = mode
                 for item in trace["calls"]:
                     print(f"{item['name']} {item['arguments']} → {item['result']}")
                 print(trace["report"])
