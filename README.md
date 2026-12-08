@@ -72,6 +72,8 @@ Jetson의 Serial 포트와 카메라 번호는 장치에 맞춰 설정합니다.
 
 ## 2. Jetson 및 Arduino 준비
 
+처음 설치하는 보드는 [Jetson 설치 및 실물 시연 절차](docs/jetson-deployment.md)를 따른다.
+
 수업 환경인 **Jetson Orin Nano, JetPack 6.2, Ubuntu 22.04, Arduino Uno**를 기준으로 구성했습니다. Jetson에 맞는 CUDA PyTorch와 JetPack의 TensorRT Python 바인딩은 수업 환경을 사용합니다. Windows에서 쓰는 PyTorch 환경과 별개입니다. 아래 명령은 **Jetson의 프로젝트 루트**에서 실행합니다.
 
 ```bash
