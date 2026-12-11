@@ -8,7 +8,7 @@ Jetson에서 카메라의 사람 검출 결과와 Arduino의 조도를 읽습니
 | 파일 | 역할 |
 |---|---|
 | `tools/train_desktop.py` | Windows 데스크톱 CUDA 학습부터 GGUF·Jetson 전달 파일 생성까지 |
-| `FineTune_Colab.ipynb` | 수업 요구사항에 따라 Colab에서 학습하는 경로 |
+| `FineTune_Colab.ipynb` | [Open in Colab](https://colab.research.google.com/github/Bero-c/jetson-workbench-agent/blob/master/FineTune_Colab.ipynb) |
 | `config/jetson.json` | Serial 포트, 카메라 번호·ROI, 조도 임계값, 서보 위치, 모델 경로 |
 | `data/intents.json` | 팀이 수정할 한국어 문장 초안. 학습과 평가의 표현을 분리 |
 | `arduino/workbench_controller/workbench_controller.ino` | Arduino Uno 펌웨어 |

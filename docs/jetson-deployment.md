@@ -14,13 +14,14 @@ sudo apt update
 sudo apt install git curl python3-venv v4l-utils
 ```
 
-저장소 주소를 넣어 아래 명령을 실행한다. 기존 복제본이면 해당 폴더에서 `git pull --ff-only`를 실행한다. `ae4a653` 또는 해당 커밋이 포함된 버전에는 서버 시작 수정과 장치 제어 규칙이 들어 있다.
+저장소 주소를 넣어 아래 명령을 실행한다. 기존 복제본이면 해당 폴더에서 `git pull --ff-only`를 실행한다. 서버 시작 수정과 장치 제어 규칙이 있는지 아래 명령으로 확인한다.
 
 ```bash
 git clone '<저장소 URL>' jetson-workbench-agent
 cd jetson-workbench-agent
 git log -1 --oneline
-git merge-base --is-ancestor ae4a653 HEAD && echo 'Deployment fixes present'
+grep -F '"$image" llama-server' scripts/serve_jetson.sh
+test -f workbench/control.py
 mkdir -p models
 ```
 
